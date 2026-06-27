@@ -1,0 +1,65 @@
+
+
+import java.util.Scanner;
+
+public class BasitHastaneKuyrugu {
+
+    public static void main(String[] args) {
+        // 10 hastayı tutacak bir dizi oluşturuyoruz
+        String[] hastaKuyrugu = new String[10];
+        int bas = 0; // Kuyruğun başı (ilk giren hasta)
+        int son = 0; // Kuyruğun sonu (son eklenen hasta)
+
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("1. Hasta ekle");
+            System.out.println("2. Hasta çıkar");
+            System.out.println("3. Kuyruktaki hastaları göster");
+            System.out.println("4. Çıkış");
+            System.out.print("Seçiminizi yapın: ");
+            int secim = scanner.nextInt();
+            scanner.nextLine(); // Satır sonunu temizlemek için
+
+            if (secim == 1) {
+                // Hasta ekleme
+                if (son < hastaKuyrugu.length) {
+                    System.out.print("Hasta ismini girin: ");
+                    String hasta = scanner.nextLine();
+                    hastaKuyrugu[son] = hasta; // Hastayı kuyruğa ekle
+                    son++; // Kuyruğun sonunu bir ileriye taşı
+                    System.out.println("Hasta eklendi: " + hasta);
+                } else {
+                    System.out.println("Kuyruk dolu, daha fazla hasta ekleyemezsiniz.");
+                }
+
+            } else if (secim == 2) {
+                // Hasta çıkarma
+                if (bas < son) {
+                    System.out.println("Hastadan çıkarıldı: " + hastaKuyrugu[bas]);
+                    hastaKuyrugu[bas] = null; // Hastayı çıkar
+                    bas++; // Kuyruğun başını bir ileriye taşı
+                } else {
+                    System.out.println("Kuyruk boş, çıkarılacak hasta yok.");
+                }
+
+            } else if (secim == 3) {
+                // Kuyruktaki hastaları göster
+                System.out.println("Kuyruktaki hastalar:");
+                for (int i = bas; i < son; i++) {
+                    System.out.println(hastaKuyrugu[i]);
+                }
+
+            } else if (secim == 4) {
+                // Programdan çıkış
+                System.out.println("Çıkış yapılıyor...");
+                break;
+
+            } else {
+                System.out.println("Geçersiz seçim. Lütfen 1-4 arasında bir seçim yapın.");
+            }
+        }
+
+        scanner.close();
+    }
+}

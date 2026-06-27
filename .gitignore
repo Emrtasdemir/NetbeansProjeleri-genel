@@ -1,0 +1,32 @@
+﻿# Java / NetBeans build outputs
+build/
+dist/
+target/
+out/
+bin/
+*.class
+*.jar
+*.war
+*.ear
+
+# NetBeans private settings
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+.env.*
